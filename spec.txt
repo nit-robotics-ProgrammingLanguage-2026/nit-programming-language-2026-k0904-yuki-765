@@ -5,6 +5,6 @@ abcXYZ123 ABCxyz123
 
 C_Language_2026 c_lANGUAGE_2026
 
-UPPER lower
+UPPER upper
 
-lower UPPER
+lower LOWER
