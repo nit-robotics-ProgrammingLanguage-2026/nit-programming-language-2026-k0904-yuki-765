@@ -1,20 +1,17 @@
-#include <stdio.h>
+##include <stdio.h>
 
 int main(void) {
-char input_str[100];
-scanf("%s", input_str);
+    char s[100];
+    scanf("%99s", s);  // バッファオーバーフロー防止のため文字数制限を付与
 
-// 文字列の終端('\0')に達するまで1文字ずつ処理を行う
-for (int index = 0; input_str[index] != '\0'; index++) {
-    // ASCIIコードでは小文字('a'〜'z')から32を引くと対応する大文字('A'〜'Z')になる
-    if (input_str[index] >= 'a' && input_str[index] <= 'z') {
-        input_str[index] -= 32;
+    for (int i = 0; s[i] != '\0'; i++) {
+        if (s[i] >= 'a' && s[i] <= 'z') {
+            s[i] -= 32;  // 小文字 → 大文字
+        } else if (s[i] >= 'A' && s[i] <= 'Z') {
+            s[i] += 32;  // 大文字 → 小文字
+        }
     }
-    // ASCIIコードでは大文字('A'〜'Z')に32を足すと対応する小文字('a'〜'z')になる
-    else if (input_str[index] >= 'A' && input_str[index] <= 'Z') {
-        input_str[index] += 32;
-    }
+
+    printf("%s\n", s);
+    return 0;
 }
-
-printf("%s", input_str);
-return 0;
